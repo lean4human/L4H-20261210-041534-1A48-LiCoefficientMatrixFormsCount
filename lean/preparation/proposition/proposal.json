@@ -1,0 +1,111 @@
+{
+  "clauses": [
+    {
+      "excerpt": "For each prime $p$, let $F_p$ be the set of coefficient-matrix forms realized by the factorizations below as the number $n$ of qubits varies.",
+      "id": "prime-parameter-and-qubit-domain",
+      "lean_fragment": "def LiCoefficientMatrixForms.forms (p : ℕ) : Set (Fin 2 → Fin p → Fin (2 * p)) :=\n  {f | ∃ n, ∃ c : LiCoefficientMatrixForms.Config n p, LiCoefficientMatrixForms.form c = f}\n\ndef wishpool_target_prop : Prop :=\n  ∀ p : ℕ, p.Prime → (LiCoefficientMatrixForms.forms p).ncard = 2 ^ (p - 1)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Consider a separable pure state with $2p$ nonzero computational-basis coefficients and a bipartite factorization with two nonzero terms in the row factor and $p$ in the column factor.",
+      "id": "factorization-and-support-size",
+      "lean_fragment": "/-- Adding the disjoint row and column words gives an occupied basis label. -/\ndef LiCoefficientMatrixForms.occupied {n p : ℕ}\n    (c : LiCoefficientMatrixForms.Config n p) (r : Fin 2) (j : Fin p) : ℕ :=\n  (if r = 0 then c.x.val else c.y.val) + (c.sigma j).val\n\n/-- Each entry is the zero-based rank of its basis label in the ordered support. -/\nnoncomputable def LiCoefficientMatrixForms.form {n p : ℕ}\n    (c : LiCoefficientMatrixForms.Config n p) : Fin 2 → Fin p → Fin (2 * p) :=",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Every qubit takes both bit values among the occupied basis strings, as required by Li’s exclusion of trivially separable states.",
+      "id": "nontrivial-separability",
+      "lean_fragment": "  x_supported : LiCoefficientMatrixForms.Supported P x\n  y_bits : ∀ i : Fin n, y.val.testBit i.val =\n    if i ∈ P then !(x.val.testBit i.val) else false\n  first_zero : ∀ q ∈ P, (∀ i ∈ P, i ≤ q) → x.val.testBit q.val = false\n  sigma : Fin p → Fin (2 ^ n)\n  increasing : StrictMono sigma\n  sigma_supported : ∀ j, LiCoefficientMatrixForms.Supported Pᶜ (sigma j)\n  varying : ∀ i : Fin n, i ∉ P →\n    (∃ j, (sigma j).val.testBit i.val = false) ∧\n    (∃ j, (sigma j).val.testBit i.val = true)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The two row-factor strings are complementary on their qubits. Put the string with bit $0$ at the most significant row-factor qubit in the first row.",
+      "id": "complementary-row-words-and-order",
+      "lean_fragment": "structure LiCoefficientMatrixForms.Config (n p : ℕ) where\n  P : Finset (Fin n)\n  nonempty : P.Nonempty\n  x : Fin (2 ^ n)\n  y : Fin (2 ^ n)\n  x_supported : LiCoefficientMatrixForms.Supported P x\n  y_bits : ∀ i : Fin n, y.val.testBit i.val =\n    if i ∈ P then !(x.val.testBit i.val) else false\n  first_zero : ∀ q ∈ P, (∀ i ∈ P, i ≤ q) → x.val.testBit q.val = false",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Order the column-factor strings by increasing binary value.",
+      "id": "ordered-column-words",
+      "lean_fragment": "  sigma : Fin p → Fin (2 ^ n)\n  increasing : StrictMono sigma\n  sigma_supported : ∀ j, LiCoefficientMatrixForms.Supported Pᶜ (sigma j)\n  varying : ∀ i : Fin n, i ∉ P →\n    (∃ j, (sigma j).val.testBit i.val = false) ∧\n    (∃ j, (sigma j).val.testBit i.val = true)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For each factorization, write the occupied computational-basis strings as $B_1<\\cdots<B_{2p}$ in increasing binary order and denote their coefficients by $b_i$. The entry of the form in row $r$ and column $j$ is the index $i$ of the combined row and column string $B_i$, with $b_i=\\alpha_r\\beta_j$ for the corresponding factor coefficients.",
+      "id": "basis-rank-and-coefficient-entry",
+      "lean_fragment": "/-- Adding the disjoint row and column words gives an occupied basis label. -/\ndef LiCoefficientMatrixForms.occupied {n p : ℕ}\n    (c : LiCoefficientMatrixForms.Config n p) (r : Fin 2) (j : Fin p) : ℕ :=\n  (if r = 0 then c.x.val else c.y.val) + (c.sigma j).val\n\n/-- Each entry is the zero-based rank of its basis label in the ordered support. -/\nnoncomputable def LiCoefficientMatrixForms.form {n p : ℕ}\n    (c : LiCoefficientMatrixForms.Config n p) : Fin 2 → Fin p → Fin (2 * p) :=\n  fun r j =>\n    ⟨(Finset.univ.filter fun z : Fin 2 × Fin p =>\n        LiCoefficientMatrixForms.occupied c z.1 z.2 <\n          LiCoefficientMatrixForms.occupied c r j).card, by\n      have h := Finset.card_lt_card (Finset.filter_ssubset.mpr\n        (show ∃ z ∈ (Finset.univ : Finset (Fin 2 × Fin p)),\n          ¬ LiCoefficientMatrixForms.occupied c z.1 z.2 <\n            LiCoefficientMatrixForms.occupied c r j from\n          ⟨(r, j), Finset.mem_univ _, lt_irrefl _⟩))\n      simpa using h⟩",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Count each distinct array of indices once.\n\nLi asks how many forms occur. The proposed count is $|F_p|=2^{p-1}$ for every prime $p$.",
+      "id": "distinct-forms-and-count",
+      "lean_fragment": "/-- All coefficient-index arrays realized as the number of qubits varies. -/\ndef LiCoefficientMatrixForms.forms (p : ℕ) : Set (Fin 2 → Fin p → Fin (2 * p)) :=\n  {f | ∃ n, ∃ c : LiCoefficientMatrixForms.Config n p, LiCoefficientMatrixForms.form c = f}\n\ndef wishpool_target_prop : Prop :=\n  ∀ p : ℕ, p.Prime → (LiCoefficientMatrixForms.forms p).ncard = 2 ^ (p - 1)",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-78c9a5141b067b7eb42c6947125b15f469f8fc1f",
+  "reading": {
+    "en": {
+      "contribution": "The frozen target encodes each form as the array of ranks of the occupied computational-basis labels. It takes the set of all arrays realized as the number of qubits varies and states its cardinality for each prime p.",
+      "credit": "Dafa Li posed the general counting question in §6 of arXiv:2510.16561v1 and reported two forms for four terms and four forms for six terms. The general count comes from the fixed TrureTuring declaration QubitSupportCoefficientForms.result.",
+      "motivation": "Li’s separability criterion at six nonzero coefficients uses a finite catalog of coefficient-matrix forms. The discussion asks for the size of the corresponding catalog when the support size is twice a prime.",
+      "statement": "For each prime $p$, let $F_p$ be the set of coefficient-matrix forms realized by the factorizations below as the number $n$ of qubits varies. For each factorization, write the occupied computational-basis strings as $B_1<\\cdots<B_{2p}$ in increasing binary order and denote their coefficients by $b_i$. The entry of the form in row $r$ and column $j$ is the index $i$ of the combined row and column string $B_i$, with $b_i=\\alpha_r\\beta_j$ for the corresponding factor coefficients. Count each distinct array of indices once.\n\nLi asks how many forms occur. The proposed count is $|F_p|=2^{p-1}$ for every prime $p$.",
+      "title": "Li’s count of coefficient-matrix forms for 2p-term separable qubit states"
+    },
+    "zh": {
+      "contribution": "冻结命题把每种形式写成按二进制顺序排列的占据基串的序号数组，对所有量子比特数取可实现数组的集合，并对每个素数 p 给出该集合的基数。",
+      "credit": "Dafa Li 在 arXiv:2510.16561v1 第 6 节提出一般计数问题，并报告四项和六项时分别有两种和四种形式。一般计数由 TrureTuring 固定声明 QubitSupportCoefficientForms.result 给出。",
+      "motivation": "Dafa Li 用有限个系数矩阵形式判别六个非零系数的量子态的可分性，并在讨论中问支撑大小为素数的两倍时共有多少种形式。",
+      "statement": "对每个素数 $p$，令 $F_p$ 为下述分解在量子比特数 $n$ 取遍所有可能值时得到的系数矩阵形式的集合。对每个分解，将有非零系数的计算基比特串按二进制数值从小到大记为 $B_1<\\cdots<B_{2p}$，相应系数记为 $b_i$。若第 $r$ 行与第 $j$ 列的比特串合成 $B_i$，就在形式的该位置填入下标 $i$，此时对应的因子系数满足 $b_i=\\alpha_r\\beta_j$。每一种不同的下标数组只计一次。\n\nDafa Li 问共有多少种形式。待证的计数公式为对每个素数 $p$ 都有 $|F_p|=2^{p-1}$。",
+      "title": "Dafa Li 关于 2p 项可分量子比特态系数矩阵形式的计数问题"
+    }
+  },
+  "repository": "lean4human/L4H-20261210-041534-1A48-LiCoefficientMatrixFormsCount",
+  "review_scope": {
+    "boundary_cases": "The primes start at two. The p equal to two and p equal to three counts agree with the cited small cases. A fixed qubit or a repeated column excludes a configuration.",
+    "correspondence": {
+      "conclusion": "The set of distinct arrays across all realizable qubit counts has cardinality two raised to the power p minus one.",
+      "correspondence": "Config encodes the two factors and the varying-bit condition. Occupied joins the two factor strings, form counts smaller labels, and forms ranges over all n and admissible configurations.",
+      "definitions": "An ordered form is the two-by-p array of coefficient indices assigned by the increasing order of occupied basis strings. P and its complement split the qubit positions.",
+      "hypotheses": "The half support size p is prime. The state is a pure tensor product across a bipartition, with two and p nonzero terms in the factors and both bit values at every qubit.",
+      "reviewer": "site-review-DG0FLxW230y9MelBR4pnbGemb6I00iRXvWtWTqeG82Q",
+      "scope": "The frozen proposition answers the count in §6. The preceding sentence of that paragraph asks how to find the forms themselves, which has its own catalog characterization.",
+      "source_statement": "The count is the final question of §6, p. 11, in Dafa Li’s arXiv:2510.16561v1. Equation (58) on p. 10 specifies the two-factor setup."
+    },
+    "dependencies": "The frozen target uses Mathlib and its own bit, rank and set definitions. The prepared proof imports the fixed TrureTuring module and applies the first conjunct of result after identifying the two sets of forms.",
+    "domains": "The parameters n and p are natural numbers. Qubit positions lie in Fin n and words in Fin (2 ^ n). A form maps Fin 2 and Fin p to Fin (2 * p).",
+    "nonvacuity": "For p equal to two, two normalized one-qubit factors supported on both bits yield a valid product. More generally finite supports of the encoded form admit nonzero normalized factor amplitudes.",
+    "preparer": "site-publication-78c9a5141b067b7eb42c6947125b15f469f8fc1f",
+    "reviewer": "site-review-DG0FLxW230y9MelBR4pnbGemb6I00iRXvWtWTqeG82Q",
+    "source_sha256": "209dc2a2382bb0b2d91e35610b7937be3040c54cb136f76f4f3896126e0e9715",
+    "target_digest": "2b3b44e2d8a76407a87ed0d35dfbd0fbc24f967fa73a57954381321b5c0885da"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Dafa Li"
+    ],
+    "locator": "§6 (Discussion), p. 11, final paragraph asking “How many forms of the corresponding coefficient matrices are there when m = 2p?” The setup and Eq. (58) are on p. 10.",
+    "path": "README.md",
+    "prior_credit": "Dafa Li asks the general counting question in §6 and reports the counts for p = 2 and p = 3. TrureTuring’s fixed QubitSupportCoefficientForms.result proves the count for every positive p, which covers every prime p in Li’s question.",
+    "revision": "78c9a5141b067b7eb42c6947125b15f469f8fc1f",
+    "sha256": "209dc2a2382bb0b2d91e35610b7937be3040c54cb136f76f4f3896126e0e9715"
+  },
+  "source_digest": "209dc2a2382bb0b2d91e35610b7937be3040c54cb136f76f4f3896126e0e9715",
+  "sources": {
+    "README.md": {
+      "sha256": "209dc2a2382bb0b2d91e35610b7937be3040c54cb136f76f4f3896126e0e9715"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\n/-- A bit string is supported on `P` when its bits outside `P` are zero. -/\ndef LiCoefficientMatrixForms.Supported {n : ℕ} (P : Finset (Fin n))\n    (x : Fin (2 ^ n)) : Prop :=\n  ∀ i : Fin n, i ∉ P → x.val.testBit i.val = false\n\n/-- Ordered row and column factors with both bit values occurring at every qubit. -/\nstructure LiCoefficientMatrixForms.Config (n p : ℕ) where\n  P : Finset (Fin n)\n  nonempty : P.Nonempty\n  x : Fin (2 ^ n)\n  y : Fin (2 ^ n)\n  x_supported : LiCoefficientMatrixForms.Supported P x\n  y_bits : ∀ i : Fin n, y.val.testBit i.val =\n    if i ∈ P then !(x.val.testBit i.val) else false\n  first_zero : ∀ q ∈ P, (∀ i ∈ P, i ≤ q) → x.val.testBit q.val = false\n  sigma : Fin p → Fin (2 ^ n)\n  increasing : StrictMono sigma\n  sigma_supported : ∀ j, LiCoefficientMatrixForms.Supported Pᶜ (sigma j)\n  varying : ∀ i : Fin n, i ∉ P →\n    (∃ j, (sigma j).val.testBit i.val = false) ∧\n    (∃ j, (sigma j).val.testBit i.val = true)\n\n/-- Adding the disjoint row and column words gives an occupied basis label. -/\ndef LiCoefficientMatrixForms.occupied {n p : ℕ}\n    (c : LiCoefficientMatrixForms.Config n p) (r : Fin 2) (j : Fin p) : ℕ :=\n  (if r = 0 then c.x.val else c.y.val) + (c.sigma j).val\n\n/-- Each entry is the zero-based rank of its basis label in the ordered support. -/\nnoncomputable def LiCoefficientMatrixForms.form {n p : ℕ}\n    (c : LiCoefficientMatrixForms.Config n p) : Fin 2 → Fin p → Fin (2 * p) :=\n  fun r j =>\n    ⟨(Finset.univ.filter fun z : Fin 2 × Fin p =>\n        LiCoefficientMatrixForms.occupied c z.1 z.2 <\n          LiCoefficientMatrixForms.occupied c r j).card, by\n      have h := Finset.card_lt_card (Finset.filter_ssubset.mpr\n        (show ∃ z ∈ (Finset.univ : Finset (Fin 2 × Fin p)),\n          ¬ LiCoefficientMatrixForms.occupied c z.1 z.2 <\n            LiCoefficientMatrixForms.occupied c r j from\n          ⟨(r, j), Finset.mem_univ _, lt_irrefl _⟩))\n      simpa using h⟩\n\n/-- All coefficient-index arrays realized as the number of qubits varies. -/\ndef LiCoefficientMatrixForms.forms (p : ℕ) : Set (Fin 2 → Fin p → Fin (2 * p)) :=\n  {f | ∃ n, ∃ c : LiCoefficientMatrixForms.Config n p, LiCoefficientMatrixForms.form c = f}\n\ndef wishpool_target_prop : Prop :=\n  ∀ p : ℕ, p.Prime → (LiCoefficientMatrixForms.forms p).ncard = 2 ^ (p - 1)\n",
+    "state": "preparing",
+    "target_digest": "2b3b44e2d8a76407a87ed0d35dfbd0fbc24f967fa73a57954381321b5c0885da"
+  },
+  "target_id": "proposition"
+}

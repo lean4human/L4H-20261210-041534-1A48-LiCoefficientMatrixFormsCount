@@ -24,6 +24,30 @@
           "value": "这个计数给出非零项数为素数的两倍时，可分性判别中可能出现的系数下标数组的总数。"
         }
       },
+      "review": {
+        "boundary_cases": "The primes start at two. The p equal to two and p equal to three counts agree with the cited small cases. A fixed qubit or a repeated column excludes a configuration.",
+        "correspondence": {
+          "conclusion": "The set of distinct arrays across all realizable qubit counts has cardinality two raised to the power p minus one.",
+          "correspondence": "Config encodes the two factors and the varying-bit condition. Occupied joins the two factor strings, form counts smaller labels, and forms ranges over all n and admissible configurations.",
+          "definitions": "An ordered form is the two-by-p array of coefficient indices assigned by the increasing order of occupied basis strings. P and its complement split the qubit positions.",
+          "hypotheses": "The half support size p is prime. The state is a pure tensor product across a bipartition, with two and p nonzero terms in the factors and both bit values at every qubit.",
+          "reviewer": "site-review-DG0FLxW230y9MelBR4pnbGemb6I00iRXvWtWTqeG82Q",
+          "scope": "The frozen proposition answers the count in §6. The preceding sentence of that paragraph asks how to find the forms themselves, which has its own catalog characterization.",
+          "source_statement": "The count is the final question of §6, p. 11, in Dafa Li’s arXiv:2510.16561v1. Equation (58) on p. 10 specifies the two-factor setup."
+        },
+        "dependencies": "The frozen target uses Mathlib and its own bit, rank and set definitions. The prepared proof imports the fixed TrureTuring module and applies the first conjunct of result after identifying the two sets of forms.",
+        "domains": "The parameters n and p are natural numbers. Qubit positions lie in Fin n and words in Fin (2 ^ n). A form maps Fin 2 and Fin p to Fin (2 * p).",
+        "evidence": {
+          "audit_sha256": "26f6ea84370721abd02d16dd106029311db1cd80c0a03454f6f3b41a916b0932",
+          "owner_pull_request": 1,
+          "proposal_sha256": "a80f0b366c542f2dc91f10e93e37b09208eff59816731f71356156b03e17c434"
+        },
+        "nonvacuity": "For p equal to two, two normalized one-qubit factors supported on both bits yield a valid product. More generally finite supports of the encoded form admit nonzero normalized factor amplitudes.",
+        "preparer": "site-publication-78c9a5141b067b7eb42c6947125b15f469f8fc1f",
+        "reviewer": "site-review-DG0FLxW230y9MelBR4pnbGemb6I00iRXvWtWTqeG82Q",
+        "source_sha256": "209dc2a2382bb0b2d91e35610b7937be3040c54cb136f76f4f3896126e0e9715",
+        "target_digest": "2b3b44e2d8a76407a87ed0d35dfbd0fbc24f967fa73a57954381321b5c0885da"
+      },
       "source": {
         "authors": [
           "Dafa Li"
@@ -34,7 +58,7 @@
         "revision": "78c9a5141b067b7eb42c6947125b15f469f8fc1f",
         "sha256": "209dc2a2382bb0b2d91e35610b7937be3040c54cb136f76f4f3896126e0e9715"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "2b3b44e2d8a76407a87ed0d35dfbd0fbc24f967fa73a57954381321b5c0885da"
     }
   }
