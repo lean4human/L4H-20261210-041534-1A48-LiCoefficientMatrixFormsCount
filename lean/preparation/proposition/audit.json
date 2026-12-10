@@ -1,0 +1,97 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "The first admissible p is two. Empty qubit sets give no configuration because the row-qubit set must be nonempty.",
+      "clause": "prime-parameter-and-qubit-domain",
+      "conclusion": "For each admissible p the outcome is one cardinality of the union of realizable forms over qubit counts.",
+      "definitions": "The natural n is the length of each binary word and the cardinality of the full qubit index type Fin n.",
+      "dependencies": "The outer quantification uses Mathlib natural primality and the local membership definition of forms.",
+      "hypotheses": "Section 6 assumes that m equals twice a prime p. Each configuration concerns a separable support with no fixed qubit.",
+      "nonvacuity": "At p equal to two and n equal to two the product of two one-qubit states, each supported on both bits, gives a configuration.",
+      "quantifiers": "The theorem is universal in the natural prime p. Membership in forms p is existential in both n and the configuration at that n.",
+      "scope_and_credit": "Li asks the prime-parameter count in Section 6. The fixed TrureTuring theorem counts the combinatorial family for all positive p.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At p equal to two the two factors have equal size. Either admissible assignment is allowed by taking its row qubits as P and the set counts each resulting array once.",
+      "clause": "factorization-and-support-size",
+      "conclusion": "The two row words differ on the nonempty row part and StrictMono makes all column words distinct. The pair labels therefore give exactly 2p distinct occupied positions.",
+      "definitions": "The qubit partition is P and its complement. Adding zero-extended words on the disjoint parts gives their combined binary label without carries.",
+      "dependencies": "The encoding uses Config.x, Config.y, Config.sigma, their support and distinctness conditions, and natural-number addition on word values.",
+      "hypotheses": "Section 6 uses the two-term factor and p-term factor of Eq. (58). With prime p, a nontrivial split of the support size 2p into factors greater than one has these sizes.",
+      "nonvacuity": "For any configuration, equal nonzero amplitudes within each factor, scaled to unit norm, give a pure product state with precisely the specified support.",
+      "quantifiers": "For each configuration the row index ranges over two labels and the column index over p labels. Every such pair contributes one occupied word.",
+      "scope_and_credit": "Equation (58) provides the two-factor form. The formalization records the support needed for the count of index arrays.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "A column qubit whose bit is fixed in all columns fails varying. An empty column qubit set already prevents p distinct columns for a prime p.",
+      "clause": "nontrivial-separability",
+      "conclusion": "The occupied support contains both bit values at every qubit, exactly the restriction used in the second-to-last paragraph of p. 10.",
+      "definitions": "Li calls a pure state trivially separable when some qubit is fixed to a computational-basis bit across its support.",
+      "dependencies": "The identification uses the bit tests of Supported together with Config.y_bits, Config.varying and the disjoint support in occupied.",
+      "hypotheses": "The first factor is complementary on P, while varying explicitly requires a zero and a one at each qubit outside P.",
+      "nonvacuity": "At p equal to two the two columns can be the all-zero and all-one words on a nonempty column part.",
+      "quantifiers": "The condition is required at every qubit. On P it follows across the two rows, and on the complement two column witnesses supply the two different bits.",
+      "scope_and_credit": "The original definition is on p. 2, and Section 6 applies it to the p partially complementary pairs on p. 10.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "If P has one bit it is itself the most significant row bit, and the two admissible row strings have bits zero and one there.",
+      "clause": "complementary-row-words-and-order",
+      "conclusion": "The row at Lean index zero is x and the row at Lean index one is y, giving the ordered row choices used for the paper’s matrix.",
+      "definitions": "P is a nonempty set of bit positions. Since the index of Nat.testBit is a place-value exponent, its largest element is the most significant row bit.",
+      "dependencies": "The ordered complement is expressed using Config.nonempty, Config.x_supported, Config.y_bits and Config.first_zero.",
+      "hypotheses": "The first row is the zero-led row of Eq. (58). Partial complementarity concerns the row positions shared by all p pairs.",
+      "nonvacuity": "Each nonempty P permits the zero word as x and the word whose ones are exactly at the positions of P as y.",
+      "quantifiers": "For every bit position, y is the bitwise complement of x on P and zero outside P. For any maximal qubit index of P, x has bit zero there.",
+      "scope_and_credit": "The ordered rows are the zero-leading and one-leading factors in the displayed terms of Eq. (58) and the matrix on p. 11.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The first and last columns are included. Equal column words would violate strict increase and cannot stand for distinct support terms.",
+      "clause": "ordered-column-words",
+      "conclusion": "StrictMono sigma fixes the left-to-right order and ensures that column words occur once in each row.",
+      "definitions": "The natural order of Fin (2 ^ n) compares the numerical binary values of the zero-extended column words.",
+      "dependencies": "StrictMono supplies strict order and distinctness, and sigma_supported ensures the column positions are disjoint from P.",
+      "hypotheses": "The column words are the p distinct support words in the second factor of Eq. (58). The ordering agrees with Li’s comparison conventions in the p equal to three case.",
+      "nonvacuity": "A finite set of p distinct factor words has an increasing enumeration. For p equal to two the one-bit words zero and one satisfy it.",
+      "quantifiers": "A column is provided for each j in Fin p, with pairwise strict order for increasing j and support outside P at every column.",
+      "scope_and_credit": "The ordering extends the increasing comparisons in §3, p. 4, around Eqs. (18) and (19) to the column terms of Eq. (58).",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The least occupied label has Lean rank zero. The largest has rank 2p minus one. The rank proof excludes the entry itself from the strict comparison.",
+      "clause": "basis-rank-and-coefficient-entry",
+      "conclusion": "The form stores the location of b_i in the ordered support. The associated value is alpha_r times beta_j by Eq. (58).",
+      "definitions": "Lean counts the occupied labels strictly below the label of the entry. This zero-based rank is one less than the paper’s one-based index i.",
+      "dependencies": "The formal rank uses Finset.univ over Fin 2 times Fin p, a filter by numerical order, and its cardinality bounded by 2p.",
+      "hypotheses": "The rank comparison uses disjoint row and column qubits and pairwise distinct occupied labels. The tensor-product expansion assigns each such label the product of the two corresponding nonzero amplitudes.",
+      "nonvacuity": "For two one-bit factors with the row bit most significant, the four occupied labels are 00, 01, 10 and 11 with consecutive ranks.",
+      "quantifiers": "At each row and column position the occupied word is unique and its rank is computed against the entire set of row-column positions for that configuration.",
+      "scope_and_credit": "Sections 2 and 3 express the forms using coefficient names b_i, and Eq. (58) with the p. 11 matrix identifies their factor products.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The expression gives two at p equal to two and four at p equal to three, as reported in the closing paragraph of Section 6.",
+      "clause": "distinct-forms-and-count",
+      "conclusion": "The target asserts the positive equality of the cardinality and two to the power p minus one, using the exact count as the answer to Li’s question.",
+      "definitions": "Forms realized by different supports or qubit counts are the same set member when their rank functions agree at every entry.",
+      "dependencies": "The target uses Set.ncard on the set of rank functions. The proof compares this set with the upstream forms and uses the first conjunct of result.",
+      "hypotheses": "Membership requires an actual witness n and a Config n p. Primality in the outer proposition gives p at least two.",
+      "nonvacuity": "There are only finitely many functions between the given finite index types, and the fixed upstream realization gives forms for every positive p.",
+      "quantifiers": "For every natural prime p, the equality is evaluated on one set of functions from the two rows and p columns to rank labels.",
+      "scope_and_credit": "Dafa Li asked for the count and reported the two small cases. TrureTuring supplied the general value. The explicit catalog is the adjacent source subquestion.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "a80f0b366c542f2dc91f10e93e37b09208eff59816731f71356156b03e17c434",
+  "repository": "lean4human/L4H-20261210-041534-1A48-LiCoefficientMatrixFormsCount",
+  "reviewer_operation": "site-review-DG0FLxW230y9MelBR4pnbGemb6I00iRXvWtWTqeG82Q",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The last sentence of §6 on p. 11 asks for the count in the prime half-support case. The partially complementary pairs and Eq. (58) on p. 10 give the hypotheses, and §§2–3 identify the matrix entries by their ordered basis labels. The frozen clauses account for the prime quantifier, all realizable qubit counts, the ordered factors, the exclusion of fixed qubits, the rank representation and the exact count. The earlier how-to-find sentence in the same paragraph is a related catalog question with a separate characterization. The value two to the power p minus one is the formalized answer credited to TrureTuring.",
+  "source_digest": "209dc2a2382bb0b2d91e35610b7937be3040c54cb136f76f4f3896126e0e9715",
+  "target_id": "proposition"
+}
