@@ -9,5 +9,33 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261210-041534-1A48-LiCoefficientMatrixFormsCount",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "For each prime $p$, let $F_p$ be the set of coefficient-matrix forms realized by the factorizations below as the number $n$ of qubits varies. For each factorization, write the occupied computational-basis strings as $B_1<\\cdots<B_{2p}$ in increasing binary order and denote their coefficients by $b_i$. The entry of the form in row $r$ and column $j$ is the index $i$ of the combined row and column string $B_i$, with $b_i=\\alpha_r\\beta_j$ for the corresponding factor coefficients. Count each distinct array of indices once.\n\nLi asks how many forms occur. The proposed count is $|F_p|=2^{p-1}$ for every prime $p$.",
+          "title": "Li’s count of coefficient-matrix forms for 2p-term separable qubit states",
+          "value": "The count gives the number of coefficient-index arrays that can arise in the proportional-row separability test for a prime half-support size."
+        },
+        "zh": {
+          "statement": "对每个素数 $p$，令 $F_p$ 为下述分解在量子比特数 $n$ 取遍所有可能值时得到的系数矩阵形式的集合。对每个分解，将有非零系数的计算基比特串按二进制数值从小到大记为 $B_1<\\cdots<B_{2p}$，相应系数记为 $b_i$。若第 $r$ 行与第 $j$ 列的比特串合成 $B_i$，就在形式的该位置填入下标 $i$，此时对应的因子系数满足 $b_i=\\alpha_r\\beta_j$。每一种不同的下标数组只计一次。\n\nDafa Li 问共有多少种形式。待证的计数公式为对每个素数 $p$ 都有 $|F_p|=2^{p-1}$。",
+          "title": "Dafa Li 关于 2p 项可分量子比特态系数矩阵形式的计数问题",
+          "value": "这个计数给出非零项数为素数的两倍时，可分性判别中可能出现的系数下标数组的总数。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Dafa Li"
+        ],
+        "locator": "§6 (Discussion), p. 11, final paragraph asking “How many forms of the corresponding coefficient matrices are there when m = 2p?” The setup and Eq. (58) are on p. 10.",
+        "path": "README.md",
+        "prior_credit": "Dafa Li asks the general counting question in §6 and reports the counts for p = 2 and p = 3. TrureTuring’s fixed QubitSupportCoefficientForms.result proves the count for every positive p, which covers every prime p in Li’s question.",
+        "revision": "78c9a5141b067b7eb42c6947125b15f469f8fc1f",
+        "sha256": "209dc2a2382bb0b2d91e35610b7937be3040c54cb136f76f4f3896126e0e9715"
+      },
+      "state": "preparing",
+      "target_digest": "2b3b44e2d8a76407a87ed0d35dfbd0fbc24f967fa73a57954381321b5c0885da"
+    }
+  }
 }
